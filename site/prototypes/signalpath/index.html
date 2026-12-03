@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SignalPath data lab | Aditi Nair</title><meta name="description" content="Try SignalPath with your own onboarding funnel data. Runs in your browser."><meta property="og:title" content="SignalPath data lab | Aditi Nair"><meta property="og:description" content="Try SignalPath with your own onboarding funnel data. Runs in your browser."><meta property="og:image" content="https://aditinair.in/customer-success-preview-2026.png"><meta property="og:type" content="website"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/site.css"></head><body>
+<header class="nav"><div class="wrap"><a class="brand" href="/">Aditi Nair</a><nav aria-label="Main"><a href="/work/">Case studies</a><a href="/prototypes/" aria-current=page>Prototypes</a><a href="/experience/">Experience</a><a href="/Aditi-Nair-Resume.pdf">Résumé</a><a href="/#contact">Contact</a></nav></div></header>
+
+<section class="blk" style="border:0"><div class="wrap" style="max-width:900px">
+<p class="crumb"><a href="/prototypes/">← Prototypes</a></p>
+<p class="eyebrow">Customer success analytics · try it with your own data</p>
+<h1 style="font-size:clamp(30px,5vw,44px)">SignalPath data lab</h1>
+<p class="lead">Which account needs attention first, and which onboarding step is the cause? Load the sample, or paste or upload your own onboarding funnel data and see the result in seconds.</p>
+<div class="note"><b>Privacy:</b> everything runs in your browser. Your data is not uploaded or stored anywhere. Please use practice or anonymised data only, never real customer or patient information.</div>
+
+<div class="sp-card">
+<h2>1 · Load data</h2>
+<div class="sp-actions">
+<button class="btn p" id="sp-sample" type="button">Use sample data</button>
+<label class="btn s" for="sp-file" style="cursor:pointer">Upload a CSV</label><input id="sp-file" type="file" accept=".csv,text/csv" style="display:none">
+<button class="btn s" id="sp-template" type="button">Download CSV template</button>
+</div>
+<p class="sp-small">Columns: <code>account, period, step, started, completed</code>. One row per account, period (for example 2026-07) and onboarding step. Optional: <code>step_order</code> (1, 2, 3…). Without it, steps are ordered as they first appear. Use at least two periods per account.</p>
+<textarea id="sp-text" rows="6" placeholder="Or paste CSV text here, then press Analyse" spellcheck="false"></textarea>
+<div class="sp-actions"><button class="btn p" id="sp-run" type="button">Analyse</button><span id="sp-msg" class="sp-small" role="status"></span></div>
+</div>
+
+<div id="sp-out" hidden>
+<div class="sp-card">
+<h2>2 · Priority rules</h2>
+<p class="sp-small">Change these and the ranking updates. Drop-off means the share of people who start the first step but do not complete the last one.</p>
+<div class="sp-rules">
+<label>High if drop-off is at least <b id="v-hd">25</b>% and it rose by at least <b id="v-hc">5</b> points<input id="r-hd" type="range" min="5" max="60" value="25"><input id="r-hc" type="range" min="1" max="30" value="5"></label>
+<label>…or it rose by at least <b id="v-hx">10</b> points<input id="r-hx" type="range" min="3" max="40" value="10"></label>
+<label>Medium if drop-off is at least <b id="v-md">15</b>% or it rose by at least <b id="v-mc">2</b> points<input id="r-md" type="range" min="3" max="40" value="15"><input id="r-mc" type="range" min="1" max="15" value="2"></label>
+</div></div>
+
+<div class="sp-card">
+<h2>3 · Which account first?</h2>
+<p class="sp-small" id="sp-periods"></p>
+<div class="sp-tablewrap"><table class="sp-table" id="sp-accounts"><thead><tr><th>Account</th><th>Priority</th><th>Started</th><th>Drop-off before</th><th>Drop-off now</th><th>Change</th></tr></thead><tbody></tbody></table></div>
+<p class="sp-small">Tap an account to see which step changed most.</p>
+</div>
+
+<div class="sp-card" id="sp-detail" hidden>
+<h2 id="sp-dtitle">4 · Where it breaks</h2>
+<div class="note" id="sp-evidence"></div>
+<div class="sp-tablewrap"><table class="sp-table" id="sp-steps"><thead><tr><th>Step</th><th>Drop-off before</th><th>Drop-off now</th><th>Change</th><th>Read</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:18px">What to check next</h3>
+<ol class="steps"><li>Reproduce the journey on the changed step in a test workflow: self-service, staff-assisted and pre-visit paths.</li><li>Check required, conditional and repeated fields, and error messages.</li><li>Compare mobile and desktop, including refresh and back navigation.</li><li>Propose a fix to the customer and agree a test before changing anything in production.</li></ol>
+<p class="sp-small">Priority is directional, not predictive. It tells a CSM where to look first, not what will happen.</p>
+</div>
+</div>
+
+<div class="sp-card"><h2>How the numbers are worked out</h2>
+<ul class="clean"><li><b>Step drop-off</b> = (started − completed) ÷ started for that step.</li><li><b>Account drop-off</b> = 1 − (completed at the last step ÷ started at the first step).</li><li><b>Change</b> = the latest period minus the period before it, in percentage points (pp).</li><li><b>Priority</b> follows the rules above. They are simple on purpose so you can explain them.</li><li><b>Flagged step</b> = the step whose drop-off rose the most (at least 2 pp). That is the first place to look.</li></ul>
+<p class="sp-small">The sample data is made up. This is a portfolio prototype, not a production analytics tool. <a href="/work/signalpath/">Read the SignalPath case study</a> or <a href="https://signalpath.aditinair.in">try the guided walkthrough</a>.</p></div>
+</div></section>
+<style>
+.sp-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.sp-card h2{font-size:22px}
+.sp-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.sp-actions .btn{font-family:inherit;cursor:pointer}
+.sp-small{font-size:14.5px;color:var(--muted);margin:8px 0}
+#sp-text{width:100%;font:13.5px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fbfbfe;color:var(--ink)}
+.sp-rules label{display:block;margin:12px 0;font-size:15.5px}.sp-rules input[type=range]{display:block;width:100%;margin:6px 0 10px}
+.sp-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sp-table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.sp-table th,.sp-table td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sp-table th{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sp-table tbody tr.acc{cursor:pointer}.sp-table tbody tr.acc:hover,.sp-table tbody tr.sel{background:var(--surface)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.High{background:#fde2de;color:#a1281b}.pill.Medium{background:#fff0cf;color:#8a5a00}.pill.Low{background:#e3f1e6;color:#25663a}
+.flag{background:#fff4d6;font-weight:700}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:13.5px}
+</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SAMPLE_ACC=[
+ {id:"ACC-101 Cedar",start:[1200,1180],rates:[[1,3,6,2,3,2],[1,3,6.2,2,3,2.1]]},
+ {id:"ACC-102 Harbor",start:[1000,1000],rates:[[1,3,8,2,3.5,1.8],[1.2,3.8,30,2.3,4.6,3.2]]},
+ {id:"ACC-103 Summit",start:[800,820],rates:[[1,2,3,1.5,2.5,1.5],[1,2.1,3.1,1.5,2.6,1.5]]}];
+var STEPS=["Welcome","Demographics","Insurance information","Consent","Screeners","Submit"], PER=["2026-07","2026-08"];
+function sampleCSV(){var rows=["account,period,step,started,completed"];
+ SAMPLE_ACC.forEach(function(a){for(var p=0;p<2;p++){var n=a.start[p];for(var s=0;s<STEPS.length;s++){var c=Math.round(n*(1-a.rates[p][s]/100));rows.push(a.id+","+PER[p]+","+STEPS[s]+","+n+","+c);n=c;}}});
+ return rows.join("\n");}
+function splitLine(l){var o=[],c="",q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(ch=='"'){q=!q}else if(ch==","&&!q){o.push(c.trim());c=""}else c+=ch}o.push(c.trim());return o}
+function parse(txt){
+ var lines=txt.replace(/\r/g,"").split("\n").filter(function(x){return x.trim()});
+ if(lines.length<3)throw new Error("Need a header row and at least two data rows.");
+ if(lines.length>5001)throw new Error("Too many rows for the browser version (limit 5,000).");
+ var h=splitLine(lines[0]).map(function(x){return x.toLowerCase().replace(/[^a-z_]/g,"")});
+ function col(names){for(var i=0;i<h.length;i++)if(names.indexOf(h[i])>-1)return i;return -1}
+ var ia=col(["account","accountid","accountname","customer"]),ip=col(["period","month","date"]),is=col(["step","module","stage"]),
+     ist=col(["started","entered","starts","start"]),ic=col(["completed","finished","completes","complete"]),io=col(["steporder","order"]);
+ var miss=[];if(ia<0)miss.push("account");if(ip<0)miss.push("period");if(is<0)miss.push("step");if(ist<0)miss.push("started");if(ic<0)miss.push("completed");
+ if(miss.length)throw new Error("Missing column(s): "+miss.join(", ")+". Download the template to see the format.");
+ var data={},order={},seen={};
+ for(var r=1;r<lines.length;r++){var f=splitLine(lines[r]);if(f.length<h.length-1)continue;
+  var a=f[ia],p=f[ip],s=f[is],st=Number(f[ist]),co=Number(f[ic]);
+  if(!a||!p||!s)continue;
+  if(!isFinite(st)||!isFinite(co)||st<0||co<0)throw new Error("Row "+(r+1)+": started and completed must be numbers.");
+  if(co>st)throw new Error("Row "+(r+1)+": completed ("+co+") is higher than started ("+st+") for "+a+" / "+s+".");
+  var key=a+"|"+p+"|"+s; if(seen[key])throw new Error("Row "+(r+1)+": duplicate row for "+a+", "+p+", "+s+".");seen[key]=1;
+  data[a]=data[a]||{};data[a][p]=data[a][p]||{};data[a][p][s]={st:st,co:co};
+  if(!(s in order))order[s]=io>-1&&f[io]!==""?Number(f[io]):Object.keys(order).length+1;
+ }
+ var steps=Object.keys(order).sort(function(x,y){return order[x]-order[y]});
+ if(steps.length<2)throw new Error("Need at least two onboarding steps.");
+ return {data:data,steps:steps};
+}
+function analyse(model){
+ var res=[];
+ Object.keys(model.data).forEach(function(a){
+  var pers=Object.keys(model.data[a]).sort();
+  if(pers.length<2)return;
+  var cur=pers[pers.length-1],prev=pers[pers.length-2];
+  function summ(per){var d=model.data[a][per],st=model.steps.filter(function(s){return d[s]});if(st.length<2)return null;
+   var first=d[st[0]],last=d[st[st.length-1]];if(!first.st)return null;
+   var steps={};st.forEach(function(s){steps[s]=d[s].st?(d[s].st-d[s].co)/d[s].st*100:0});
+   return {started:first.st,drop:(1-last.co/first.st)*100,steps:steps}}
+  var c=summ(cur),p=summ(prev);if(!c||!p)return;
+  res.push({id:a,cur:cur,prev:prev,c:c,p:p,chg:c.drop-p.drop});
+ });
+ if(!res.length)throw new Error("Each account needs at least two periods with all steps filled in.");
+ return res;
+}
+function pr(a){var hd=+$("r-hd").value,hc=+$("r-hc").value,hx=+$("r-hx").value,md=+$("r-md").value,mc=+$("r-mc").value;
+ if((a.c.drop>=hd&&a.chg>=hc)||a.chg>=hx)return "High";if(a.c.drop>=md||a.chg>=mc)return "Medium";return "Low"}
+var RANK={High:0,Medium:1,Low:2},state=null,selected=null;
+function f1(x){return x.toFixed(1)}function sgn(x){return (x>=0?"+":"")+x.toFixed(1)}
+function render(){
+ if(!state)return;
+ [["hd","r-hd"],["hc","r-hc"],["hx","r-hx"],["md","r-md"],["mc","r-mc"]].forEach(function(x){$("v-"+x[0]).textContent=$(x[1]).value});
+ var list=state.res.slice().sort(function(a,b){var d=RANK[pr(a)]-RANK[pr(b)];return d||b.chg-a.chg});
+ var tb=$("sp-accounts").tBodies[0];tb.innerHTML="";
+ list.forEach(function(a){var p=pr(a),tr=document.createElement("tr");tr.className="acc"+(selected===a.id?" sel":"");
+  tr.innerHTML="<td><b></b></td><td><span class='pill "+p+"'>"+p+"</span></td><td>"+a.c.started.toLocaleString()+"</td><td>"+f1(a.p.drop)+"%</td><td>"+f1(a.c.drop)+"%</td><td>"+sgn(a.chg)+" pp</td>";
+  tr.cells[0].firstChild.textContent=a.id;tr.onclick=function(){selected=a.id;render();var d=$("sp-detail");d.scrollIntoView({behavior:"smooth",block:"start"})};tb.appendChild(tr)});
+ var any=list[0];$("sp-periods").textContent="Comparing the latest period with the one before it (for example "+any.prev+" → "+any.cur+"). Accounts are ranked by priority, then by how much drop-off rose.";
+ if(!selected||!list.some(function(a){return a.id===selected}))selected=list[0].id;
+ tb.querySelectorAll("tr").forEach(function(tr,i){tr.className="acc"+(list[i].id===selected?" sel":"")});
+ var a=list.filter(function(x){return x.id===selected})[0];$("sp-detail").hidden=false;
+ $("sp-dtitle").textContent="4 · Where it breaks: "+a.id;
+ var rows=Object.keys(a.c.steps).map(function(s){var before=a.p.steps[s]!==undefined?a.p.steps[s]:0;return {s:s,b:before,n:a.c.steps[s],d:a.c.steps[s]-before}});
+ var worst=rows.slice().sort(function(x,y){return y.d-x.d})[0],flag=worst.d>=2?worst.s:null;
+ $("sp-evidence").innerHTML="";
+ var t=document.createElement("div");
+ t.innerHTML=flag?"<b></b> drop-off went from "+f1(a.p.drop)+"% to "+f1(a.c.drop)+"% ("+sgn(a.chg)+" pp). The step that changed most is <b></b>, up from "+f1(worst.b)+"% to "+f1(worst.n)+"% ("+sgn(worst.d)+" pp). Investigate that step first.":"<b></b> drop-off went from "+f1(a.p.drop)+"% to "+f1(a.c.drop)+"% ("+sgn(a.chg)+" pp). No single step rose by 2 pp or more, so there is no clear step to blame in this data.";
+ var bs=t.querySelectorAll("b");bs[0].textContent=a.id;if(bs[1])bs[1].textContent=worst.s;$("sp-evidence").appendChild(t);
+ var sb=$("sp-steps").tBodies[0];sb.innerHTML="";
+ rows.forEach(function(r){var tr=document.createElement("tr");if(r.s===flag)tr.className="flag";
+  tr.innerHTML="<td></td><td>"+f1(r.b)+"%</td><td>"+f1(r.n)+"%</td><td>"+sgn(r.d)+" pp</td><td>"+(r.s===flag?"Investigate first":(r.d>=1?"Watch":"Stable"))+"</td>";tr.cells[0].textContent=r.s;sb.appendChild(tr)});
+}
+function run(txt){var m=$("sp-msg");try{var model=parse(txt);state={res:analyse(model)};selected=null;$("sp-out").hidden=false;m.textContent="Analysed "+state.res.length+" account"+(state.res.length>1?"s":"")+".";render();$("sp-out").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){m.textContent="Could not analyse: "+e.message;}}
+$("sp-sample").onclick=function(){var t=sampleCSV();$("sp-text").value=t;run(t)};
+$("sp-run").onclick=function(){run($("sp-text").value)};
+$("sp-file").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("sp-text").value=r.result;run(r.result)};r.readAsText(f)};
+$("sp-template").onclick=function(){var b=new Blob([sampleCSV()+"\n"],{type:"text/csv"});var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="signalpath-template.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},500)};
+["r-hd","r-hc","r-hx","r-md","r-mc"].forEach(function(i){$(i).oninput=render});
+})();
+</script>
+
+<footer id="contact"><div class="wrap"><h2>Let’s talk</h2><p>Open to Customer Success, Client Success, Implementation and AI-adoption roles. Available immediately. Open to relocation and remote.</p><p><a href="mailto:aditi7493@gmail.com">aditi7493@gmail.com</a> · <a href="https://www.linkedin.com/in/aditi7493">linkedin.com/in/aditi7493</a> · <a href="/Aditi-Nair-Resume.pdf">Résumé (PDF)</a></p><p style="font-size:14px;opacity:.8">© 2026 Aditi Nair · Jabalpur, India</p></div></footer></body></html>
